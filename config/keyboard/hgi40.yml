@@ -19,7 +19,7 @@ keyboard:
     - [                                                            [250.0, 50.5], [300.0, 50.5]                                                            ]
     - [                                                            [250.0, 51.0], [300.0, 51.0]                                                            ]
 
-  home_row_positions:
+  finger_resting_positions:
     Left:
       Pinky:  [ 50.0, 50.0]
       Ring:   [100.0, 50.0]
