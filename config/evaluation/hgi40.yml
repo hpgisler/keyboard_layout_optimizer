@@ -16,7 +16,7 @@ metrics:
 
   # Pairs of keys that shall be placed in related positions to each other
   similar_letters:
-    enabled: true # was false
+    enabled: false
     weight: 3.0
     normalization:
       type: fixed
@@ -52,8 +52,8 @@ metrics:
   # Symbols of specified groups shall have the same relative location to each others.
   # Used to be called `asymmetric_keys`.
   similar_letter_groups:
-    enabled: true # was false
-    weight: 5.0
+    enabled: false
+    weight: 1.0 # was 5.0
     normalization:
       type: fixed
       value: 1.0
