@@ -53,7 +53,7 @@ metrics:
   # Used to be called `asymmetric_keys`.
   similar_letter_groups:
     enabled: false
-    weight: 1.0 # was 5.0
+    weight: 5.0
     normalization:
       type: fixed
       value: 1.0
