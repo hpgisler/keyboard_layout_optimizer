@@ -80,7 +80,7 @@ metrics:
     params:
       # Intended factors for finger load. Thumb values are ignored.
       intended_loads:
-        [Left, Pinky]: 0.8
+        [Left, Pinky]: 1.0
         [Left, Ring]: 1.4
         [Left, Middle]: 2.0
         [Left, Index]: 2.2
