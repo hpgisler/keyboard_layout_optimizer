@@ -81,20 +81,20 @@ metrics:
       # Intended factors for finger load. Thumb values are ignored.
       intended_loads:
         [Left, Pinky]: 1.0
-        [Left, Ring]: 1.8
-        [Left, Middle]: 2.0
-        [Left, Index]: 2.0
-        [Left, Thumb]: 3.0
-        [Right, Thumb]: 3.0
-        [Right, Index]: 2.0
-        [Right, Middle]: 2.0
-        [Right, Ring]: 1.8
+        [Left, Ring]: 1.0
+        [Left, Middle]: 1.0
+        [Left, Index]: 1.0
+        [Left, Thumb]: 1.0
+        [Right, Thumb]: 1.0
+        [Right, Index]: 1.0
+        [Right, Middle]: 1.0
+        [Right, Ring]: 1.0
         [Right, Pinky]: 1.0
 
   # Each hand's load shall be close to 50%
   hand_disbalance:
     enabled: true
-    weight: 40.0
+    weight: 50.0
     normalization:
       type: fixed
       value: 1.0
@@ -104,7 +104,7 @@ metrics:
   # Each keystroke incurs a cost (defined in the keyboard's layout config)
   key_costs:
     enabled: true
-    weight: 20.0
+    weight: 200.0
     normalization:
       type: weight_found
       value: 1.0
@@ -114,7 +114,7 @@ metrics:
   # Informational metric computing loads per row
   row_loads:
     enabled: true
-    weight: 0.0
+    weight: 25.0
     normalization:
       type: weight_found
       value: 1.0
@@ -143,28 +143,28 @@ metrics:
   # or curling the finger. Also accounted for is whether there is lateral or in-line movement.
   finger_repeats:
     enabled: true
-    weight: 780.0
+    weight: 200.0
     normalization:
       type: weight_found
       value: 1.0
     params:
       # Finger-individual weights to be multiplied with the cost
       finger_factors:
-        Thumb: 0.8
-        Index: 0.8
+        Thumb: 2.0
+        Index: 1.0
         Middle: 1.0
-        Ring: 1.1
-        Pinky: 1.2
+        Ring: 1.2
+        Pinky: 1.4
       # Factor applied if the repeat consists of a movement
       # in line of the finger "outwards", i.e. by stretching the finger
       stretch_factor: 1.1
       # Factor applied if the repeat consists of a movement
       # in line of the finger "inwards", i.e. by curling the finger
-      curl_factor: 1.2
+      curl_factor: 1.3
       # Factor applied if the repeat consists of a lateral movement
-      lateral_factor: 1.5
+      lateral_factor: 1.3
       # Cost to apply if the finger repeat happens on the same key
-      same_key_offset: 0.5
+      same_key_offset: 0.8
 
   # The bigram metric [`ManualBigramPenalty`] incurrs costs if the bigram is mapped
   # to one of a list of configurable "bad" key pairs (in terms of key locations).
@@ -188,45 +188,45 @@ metrics:
       # [         [3,2]:5, [4,2]:4, [5,2]:7,     [14,2]:8, [15,2]:4, [16,2]:4          ]
       # [[2,3]:6, [3,3]:3, [4,3]:2, [5,3]:3,     [14,3]:9, [15,3]:5, [16,3]:3 ,[17,3]:4]
 
-        [[13,4], [3,2]]: 5 
-        [[13,4], [4,2]]: 4
-        [[13,4], [5,2]]: 7
+      #  [[13,4], [3,2]]: 5 
+      #  [[13,4], [4,2]]: 4
+      #  [[13,4], [5,2]]: 7
 
-        [[13,4], [2,3]]: 6
-        [[13,4], [3,3]]: 3
-        [[13,4], [4,3]]: 2
-        [[13,4], [5,3]]: 3
-
-
-        [[13,4], [14,2]]: 8 
-        [[13,4], [15,2]]: 4
-        [[13,4], [16,2]]: 4
-
-        [[13,4], [14,3]]: 9
-        [[13,4], [15,3]]: 5
-        [[13,4], [16,3]]: 3
-        [[13,4], [17,3]]: 4
+      #  [[13,4], [2,3]]: 6
+      #  [[13,4], [3,3]]: 3
+      #  [[13,4], [4,3]]: 2
+      #  [[13,4], [5,3]]: 3
 
 
+      #  [[13,4], [14,2]]: 8 
+      #  [[13,4], [15,2]]: 4
+      #  [[13,4], [16,2]]: 4
 
-        [[6,4], [3,2]]: 4 
-        [[6,4], [4,2]]: 4
-        [[6,4], [5,2]]: 8
-
-        [[6,4], [2,3]]: 4
-        [[6,4], [3,3]]: 3
-        [[6,4], [4,3]]: 5
-        [[6,4], [5,3]]: 9
+      #  [[13,4], [14,3]]: 9
+      #  [[13,4], [15,3]]: 5
+      #  [[13,4], [16,3]]: 3
+      #  [[13,4], [17,3]]: 4
 
 
-        [[6,4], [14,2]]: 7 
-        [[6,4], [15,2]]: 4
-        [[6,4], [16,2]]: 5
 
-        [[6,4], [14,3]]: 3
-        [[6,4], [15,3]]: 2
-        [[6,4], [16,3]]: 3
-        [[6,4], [17,3]]: 6
+      #  [[6,4], [3,2]]: 4 
+      #  [[6,4], [4,2]]: 4
+      #  [[6,4], [5,2]]: 8
+
+      #  [[6,4], [2,3]]: 4
+      #  [[6,4], [3,3]]: 3
+      #  [[6,4], [4,3]]: 5
+      #  [[6,4], [5,3]]: 9
+
+
+      #  [[6,4], [14,2]]: 7 
+      #  [[6,4], [15,2]]: 4
+      #  [[6,4], [16,2]]: 5
+
+      #  [[6,4], [14,3]]: 3
+      #  [[6,4], [15,3]]: 2
+      #  [[6,4], [16,3]]: 3
+      #  [[6,4], [17,3]]: 6
 
         # NOTE: in contrast to ArneBab's layout, we skip one column in rows 0, 1, 2 (not in row 3)
         # [[3, 1], [2, 3]]: 1      # QWERTZ: wy
@@ -258,10 +258,10 @@ metrics:
   # counted.
   movement_pattern:
     enabled: true
-    weight: 100.0
+    weight: 50.0
     normalization:
       type: weight_found
-      value: 1.0
+      value: 0.5
     params:
       # from: Finger for first symbol of the bigram
       # to: Finger for second symbol of the bigram
@@ -315,7 +315,7 @@ metrics:
       # If the movement is directed downwards from a short towards a long
       # or upwards from a long towards a short finger,
       # the cost is multiplied by this factor
-      short_down_to_long_or_long_up_to_short_factor: 2.5
+      short_down_to_long_or_long_up_to_short_factor: 1.5
 
       # The cost is multiplied by the same_row_offset plus number of crossed rows.
       # If same_row_offset is zero, movement patterns on the same row have zero cost.
@@ -323,7 +323,7 @@ metrics:
 
       # If the movement involves unbalancing keys (horizontally or vertically), the corresponding
       # unbalancing values are weighted with this factor and multiplied to the result.
-      unbalancing_factor: 0.5
+      unbalancing_factor: 0.0
 
   # The bigram metric [`NoHandSwitchAfterUnbalancingKey`] assigns a cost to each bigram
   # that starts with an unbalancing key and ends on the same hand (no thumbs). The cost increases
@@ -331,7 +331,7 @@ metrics:
   # and horizontally far away (more than three keys), the cost is increased even further.
   no_handswitch_after_unbalancing_key:
     enabled: true
-    weight: 36.0
+    weight: 25.0
     normalization:
       type: weight_found
       value: 1.0
@@ -346,7 +346,7 @@ metrics:
   # of each trigram. Their cost is multiplied and the square root of the resulting sum is taken.
   irregularity:
     enabled: true
-    weight: 8.25
+    weight: 5.0
     normalization:
       type: weight_found
       value: 1.0
@@ -363,7 +363,7 @@ metrics:
   # movement") or if there is a directional change.
   no_handswitch_in_trigram:
     enabled: true
-    weight: 200.0
+    weight: 50.0
     normalization:
       type: weight_found
       value: 1.0
@@ -375,7 +375,7 @@ metrics:
       # Count this factor if all characters of the trigram lie on the same key
       factor_same_key: 4.0
       # Count this factor if the trigram contains at least finger repeats
-      factor_contains_finger_repeat: 1.0
+      factor_contains_finger_repeat: 2.0
       # Count this factor if the starting and end key are the same (but no finger repeat)
       factor_same_key_start_end: 0.5
       # The trigram contains the index finger at least once
@@ -388,13 +388,13 @@ metrics:
   # symbols are excluded.
   secondary_bigrams:
     enabled: true
-    weight: 0.1
+    weight: 25
     normalization:
       type: weight_found
       value: 1.0
     params:
       # Multiply the cost with this factor if no handswitch occurs in the trigram
-      factor_no_handswitch: 0.7
+      factor_no_handswitch: 1.0
       # Multiply the cost with this factor if a handswitch occurs in the trigram
       factor_handswitch: 0.8
       # Mental pauses:
@@ -426,15 +426,15 @@ metrics:
       # Multiply by this factor for each of the bigrams that have a lateral movement
       factor_inward: 1.0
       factor_outward: 0.2
-      exclude_rows: [4]
+      exclude_rows: [5]
 
   # hgi: if inward roll is detected, add (or rather subtract) the cost
   oxey_inward_rolls:
     enabled: true
-    weight: -2.0
+    weight: -1.0
     normalization:
       type: weight_all
-      value: 0.01
+      value: 1.0
     params:
       exclude_thumbs: true
       exclude_modifiers: true
@@ -442,10 +442,10 @@ metrics:
 
   oxey_outward_rolls:
     enabled: true
-    weight: -1.0
+    weight: -0.5
     normalization:
       type: weight_all
-      value: 0.01
+      value: 1.0
     params:
       exclude_thumbs: true
       exclude_modifiers: true
@@ -473,7 +473,7 @@ ngram_mapper:
   # Split symbols belonging to higher layers of the layout into combinations involving modifiers
   # required to activate the layer
   split_modifiers:
-    enabled: true
+    enabled: false
     # Multiply the ngram's weight with this factor whenever the resulting ngram involves two
     # modifiers that are required for the same symbol
     same_key_mod_factor: 0.03125
